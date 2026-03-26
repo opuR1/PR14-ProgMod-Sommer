@@ -1,0 +1,82 @@
+﻿<Window x:Class="sommer_al.EmploymentContractWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Создание трудового договора" Height="750" Width="450" WindowStartupLocation="CenterScreen">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="Сотрудник:" FontWeight="Bold" FontSize="14"/>
+            <TextBlock x:Name="EmployeeNameTextBlock" Foreground="Blue" Margin="0,2"/>
+            <TextBlock Text="Должность:" FontWeight="Bold" FontSize="14"/>
+            <TextBlock x:Name="EmployeePositionTextBlock" Foreground="Blue" Margin="0,2"/>
+            <Separator Margin="0,10"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,10,0">
+                <TextBlock Text="ОСНОВНЫЕ ДАННЫЕ" FontWeight="Bold" Margin="0,5"/>
+                <TextBlock Text="Номер договора:"/>
+                <TextBox x:Name="ContractNumberTextBox" Margin="0,0,0,5"/>
+                <TextBlock Text="Город:"/>
+                <TextBox x:Name="CityTextBox" Text="Новосибирск" Margin="0,0,0,5"/>
+
+                <TextBlock Text="Дата договора (День / Месяц / Год):"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBox x:Name="ContractDayTextBox" Width="40" Margin="0,0,5,0"/>
+                    <TextBox x:Name="ContractMonthTextBox" Width="100" Margin="0,0,5,0"/>
+                    <TextBox x:Name="ContractYearTextBox" Width="60" Text="26"/>
+                </StackPanel>
+
+                <TextBlock Text="ДАННЫЕ РАБОТОДАТЕЛЯ" FontWeight="Bold" Margin="0,5"/>
+                <TextBlock Text="Тип (ООО / ИП):"/>
+                <TextBox x:Name="EmployerTypeTextBox" Text="ООО" Margin="0,0,0,5"/>
+                <TextBlock Text="Название организации:"/>
+                <TextBox x:Name="EmployerNameTextBox" Margin="0,0,0,5"/>
+                <TextBlock Text="ИНН / КПП:"/>
+                <TextBox x:Name="EmployerInnKppTextBox" Margin="0,0,0,5"/>
+                <TextBlock Text="Адрес организации:"/>
+                <TextBox x:Name="EmployerAddressTextBox" Margin="0,0,0,5"/>
+                <TextBlock Text="ФИО Директора (полное):"/>
+                <TextBox x:Name="DirectorNameTextBox" Margin="0,0,0,5"/>
+
+                <TextBlock Text="УСЛОВИЯ ТРУДА" FontWeight="Bold" Margin="0,5"/>
+                <TextBlock Text="Отдел / Подразделение:"/>
+                <TextBox x:Name="DepartmentTextBox" Margin="0,0,0,5"/>
+                <TextBlock Text="Точное место работы:"/>
+                <TextBox x:Name="WorkLocationTextBox" Margin="0,0,0,5"/>
+                <TextBlock Text="Дата начала (Число):"/>
+                <TextBox x:Name="StartDayTextBox" Margin="0,0,0,5"/>
+                <TextBlock Text="Месяц и год начала (н-р: марта 2026):"/>
+                <TextBox x:Name="StartMonthYearTextBox" Margin="0,0,0,5"/>
+                <TextBlock Text="Испытательный срок (мес):"/>
+                <TextBox x:Name="TestPeriodTextBox" Text="3" Margin="0,0,0,5"/>
+                <TextBlock Text="Зарплата (руб):"/>
+                <TextBox x:Name="EmployeeSalaryTextBox" Margin="0,0,0,5"/>
+
+                <TextBlock Text="ПАСПОРТНЫЕ ДАННЫЕ" FontWeight="Bold" Margin="0,5"/>
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel>
+                        <TextBlock Text="Серия:"/>
+                        <TextBox x:Name="PassportSeriesTextBox" Width="70" Margin="0,0,10,5"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Номер:"/>
+                        <TextBox x:Name="PassportNumberTextBox" Width="120" Margin="0,0,0,5"/>
+                    </StackPanel>
+                </StackPanel>
+                <TextBlock Text="Кем выдан паспорт:"/>
+                <TextBox x:Name="PassportIssuedByTextBox" TextWrapping="Wrap" AcceptsReturn="True" Height="40"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="2" Margin="0,15,0,0">
+            <Button Content="Создать договор" Click="CreateContractButton_Click" Width="140" Height="30" Margin="0,0,10,0"/>
+            <Button Content="Отмена" Click="CancelButton_Click" Width="80" Height="30"/>
+        </StackPanel>
+    </Grid>
+</Window>
